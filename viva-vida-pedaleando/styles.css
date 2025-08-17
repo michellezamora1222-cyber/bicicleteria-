@@ -1,0 +1,173 @@
+/* ==== VARIABLES CSS PARA COLORES Y FUENTES ==== */
+:root {
+    --color-principal: #27ae60; /* Verde principal */
+    --color-secundario: #2c3e50; /* Gris oscuro para sidebar */
+    --color-fondo: #ecf0f1; /* Gris claro para fondo */
+    --color-texto: #333; /* Gris para texto */
+    --fuente-principal: 'Arial', sans-serif; /* Fuente base */
+}
+
+/* ==== RESETEO GENERAL ==== */
+* {
+    margin: 0; /* Quita márgenes */
+    padding: 0; /* Quita relleno */
+    box-sizing: border-box; /* Mantiene proporciones al añadir bordes */
+}
+
+/* ==== ESTILO GENERAL DEL CUERPO ==== */
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* ==== GRID PRINCIPAL ==== */
+.grid-container {
+    display: grid;
+    grid-template-areas:
+        "sidebar header"
+        "sidebar main"
+        "sidebar footer"; /* Define áreas con nombres */
+    grid-template-columns: 250px 1fr; /* Sidebar fijo + contenido adaptable */
+    grid-template-rows: 70px 1fr 50px; /* Alturas de header, contenido y footer */
+    height: 100vh; /* Toda la altura de la pantalla */
+}
+
+/* ==== SIDEBAR ==== */
+.sidebar {
+    grid-area: sidebar;
+    background-color: var(--color-secundario);
+    color: white;
+    padding: 20px;
+}
+
+.sidebar .logo {
+    text-align: center;
+}
+
+.sidebar img {
+    max-width: 80px; /* Tamaño del logo */
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* Lista del menú */
+.sidebar nav ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.sidebar nav ul li {
+    margin: 15px 0;
+}
+
+/* Enlaces del menú */
+.sidebar nav ul li a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s; /* Efecto al pasar el ratón */
+}
+
+.sidebar nav ul li a:hover {
+    color: var(--color-principal);
+}
+
+/* ==== HEADER ==== */
+.header {
+    grid-area: header;
+    background-color: white;
+    display: flex; /* Alinea elementos horizontalmente */
+    justify-content: space-between; /* Espaciado entre título y texto */
+    align-items: center; /* Centra verticalmente */
+    padding: 0 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ==== MAIN ==== */
+.main {
+    grid-area: main;
+    padding: 20px;
+}
+
+/* Tarjetas de resumen usando Flexbox */
+.tarjetas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Para que se acomoden si no hay espacio */
+}
+
+.tarjeta {
+    background-color: white;
+    flex: 1;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s; /* Efecto hover */
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px); /* Eleva tarjeta al pasar el ratón */
+}
+
+.tarjeta img {
+    max-width: 60px;
+    margin-bottom: 10px;
+}
+
+/* Tabla */
+.tabla {
+    margin-top: 30px;
+}
+
+.tabla table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla th, .tabla td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+.tabla img {
+    max-width: 40px;
+    margin-right: 10px;
+}
+
+/* Gráfico */
+.grafico {
+    margin-top: 30px;
+}
+
+.grafico img {
+    max-width: 100%;
+}
+
+/* ==== FOOTER ==== */
+.footer {
+    grid-area: footer;
+    background-color: white;
+    text-align: center;
+    line-height: 50px;
+    font-size: 14px;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-areas:
+            "header"
+            "main"
+            "footer"; /* Sidebar se oculta */
+        grid-template-columns: 1fr;
+        grid-template-rows: 70px 1fr 50px;
+    }
+    .sidebar {
+        display: none; /* Ocultar sidebar en pantallas pequeñas */
+    }
+}
